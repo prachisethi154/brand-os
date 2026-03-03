@@ -1,0 +1,22 @@
+{
+  "name": "brand-os-backend",
+  "version": "1.0.0",
+  "description": "Brand OS - Backend API Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "sql.js": "^1.9.0",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "^1.1.1",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "google-auth-library": "^9.4.1",
+    "dotenv": "^16.3.1",
+    "uuid": "^9.0.0"
+  }
+}

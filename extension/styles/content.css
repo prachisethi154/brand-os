@@ -1,0 +1,324 @@
+/* Brand OS - Content Script Styles */
+/* Injected into supported pages */
+
+#brand-os-root {
+  all: initial;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: fixed;
+  z-index: 2147483647;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+#brand-os-root * {
+  box-sizing: border-box;
+}
+
+/* ─── Floating Action Button ─── */
+
+#brand-os-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 2147483647;
+}
+
+.brand-os-fab-inner {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: #1a1a1a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+}
+
+.brand-os-fab-inner:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.brand-os-fab-inner:active {
+  transform: scale(0.98);
+}
+
+.brand-os-fab-inner.has-violations {
+  background: #1a1a1a;
+}
+
+.brand-os-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #E8725C;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  box-shadow: 0 2px 6px rgba(232, 114, 92, 0.4);
+}
+
+/* ─── Panel ─── */
+
+#brand-os-panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.06);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateX(calc(100% + 32px));
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+#brand-os-panel.brand-os-panel-open {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Panel Header */
+.brand-os-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+.brand-os-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: -0.01em;
+}
+
+.brand-os-close-btn {
+  all: unset;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  color: #9ca3af;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-os-close-btn:hover {
+  background: #f5f5f5;
+  color: #1a1a1a;
+}
+
+/* Panel Body */
+.brand-os-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.brand-os-panel-body::-webkit-scrollbar {
+  width: 4px;
+}
+.brand-os-panel-body::-webkit-scrollbar-thumb {
+  background: #e5e5e5;
+  border-radius: 2px;
+}
+
+/* Empty state */
+.brand-os-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.brand-os-empty p {
+  margin: 12px 0 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.brand-os-empty span {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* Summary */
+.brand-os-summary {
+  font-size: 12px;
+  font-weight: 500;
+  color: #E8725C;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  background: #fef7f6;
+  border-radius: 10px;
+}
+
+/* Section */
+.brand-os-section {
+  margin-bottom: 20px;
+}
+
+.brand-os-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+/* Violation Item */
+.brand-os-violation {
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 8px;
+  transition: all 0.15s;
+}
+
+.brand-os-violation:hover {
+  border-color: #e5e5e5;
+  background: #f5f5f5;
+}
+
+.brand-os-violation-colors {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.brand-os-color-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+}
+
+.brand-os-violation-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.brand-os-detected {
+  font-size: 12px;
+  font-weight: 500;
+  color: #E8725C;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  background: #fef7f6;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.brand-os-arrow {
+  font-size: 11px;
+  color: #d1d5db;
+}
+
+.brand-os-expected {
+  font-size: 12px;
+  font-weight: 500;
+  color: #22c55e;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  background: #f0fdf4;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.brand-os-name {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* Fix Button */
+.brand-os-fix-btn {
+  all: unset;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1a1a1a;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-os-fix-btn:hover {
+  background: #1a1a1a;
+  color: #ffffff;
+  border-color: #1a1a1a;
+}
+
+.brand-os-fix-btn.copied {
+  background: #22c55e;
+  color: white;
+  border-color: #22c55e;
+}
+
+/* Panel Footer */
+.brand-os-panel-footer {
+  padding: 12px 20px;
+  border-top: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+.brand-os-rescan-btn {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.15s;
+  width: 100%;
+  justify-content: center;
+}
+
+.brand-os-rescan-btn:hover {
+  background: #f5f5f5;
+  color: #1a1a1a;
+}

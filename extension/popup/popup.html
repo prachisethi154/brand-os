@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 320px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background: #fafafa;
+      color: #1a1a1a;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid #f0f0f0;
+      background: white;
+    }
+
+    .header-icon {
+      width: 32px;
+      height: 32px;
+      background: #1a1a1a;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-text h1 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .header-text p {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 1px;
+    }
+
+    /* Login view */
+    .login-view {
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    .login-view p {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: #1a1a1a;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #1a1a1a;
+      border: 1px solid #e5e5e5;
+      margin-top: 8px;
+    }
+
+    .btn-secondary:hover {
+      border-color: #d1d5db;
+    }
+
+    /* Logged in view */
+    .main-view {
+      display: none;
+    }
+
+    .user-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: white;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .user-email {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .logout-btn {
+      font-size: 11px;
+      color: #9ca3af;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .logout-btn:hover {
+      background: #f5f5f5;
+      color: #1a1a1a;
+    }
+
+    /* Brand kit info */
+    .kit-section {
+      padding: 16px 20px;
+    }
+
+    .kit-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .kit-name {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .kit-stats {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .kit-colors {
+      display: flex;
+      gap: 4px;
+      margin-top: 12px;
+    }
+
+    .kit-color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .no-kit {
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .no-kit p {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+
+    .status-bar {
+      padding: 12px 20px;
+      border-top: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .status-dot.inactive {
+      background: #d1d5db;
+    }
+
+    .status-text {
+      font-size: 11px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        <circle cx="17.5" cy="17.5" r="3.5"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>Brand OS</h1>
+      <p>Brand consistency checker</p>
+    </div>
+  </div>
+
+  <!-- Login View -->
+  <div class="login-view" id="loginView">
+    <p>Sign in to sync your brand kit and start checking for violations.</p>
+    <button class="btn btn-primary" id="devLoginBtn">Continue as Dev User</button>
+  </div>
+
+  <!-- Main View (logged in) -->
+  <div class="main-view" id="mainView">
+    <div class="user-bar">
+      <span class="user-email" id="userEmail"></span>
+      <button class="logout-btn" id="logoutBtn">Sign out</button>
+    </div>
+
+    <div id="kitContainer"></div>
+
+    <div class="status-bar">
+      <div class="status-dot" id="statusDot"></div>
+      <span class="status-text" id="statusText">Active on supported sites</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
