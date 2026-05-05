@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robot Walk</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+  }
+
+  .scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Subtle ground line */
+  .ground {
+    position: absolute;
+    bottom: 22%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* Robot container — translates from off-screen left to off-screen right in 5s */
+  .robot {
+    position: absolute;
+    bottom: 22%;
+    width: 180px;
+    height: 370px;
+    animation: march 5s linear forwards;
+  }
+
+  @keyframes march {
+    from { transform: translateX(-200px); }
+    to   { transform: translateX(calc(100vw + 50px)); }
+  }
+
+  /* Whole-body bob at walk cadence */
+  .bob {
+    animation: bob 0.6s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-5px); }
+  }
+
+  /* All limb groups pivot around their own top-center */
+  .near-leg, .far-leg,
+  .near-arm, .far-arm,
+  .near-lower, .far-lower {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+  }
+
+  /* Near leg starts forward, swings backward */
+  .near-leg  { animation: swing-fwd 0.6s ease-in-out infinite; }
+  /* Far leg is opposite phase */
+  .far-leg   { animation: swing-back 0.6s ease-in-out infinite; }
+  /* Arms are opposite to same-side leg */
+  .near-arm  { animation: swing-back 0.6s ease-in-out infinite; }
+  .far-arm   { animation: swing-fwd  0.6s ease-in-out infinite; }
+
+  @keyframes swing-fwd {
+    0%, 100% { transform: rotate(22deg); }
+    50%      { transform: rotate(-22deg); }
+  }
+  @keyframes swing-back {
+    0%, 100% { transform: rotate(-22deg); }
+    50%      { transform: rotate(22deg); }
+  }
+
+  /* Knee bend — lower leg adds a secondary rotation around the knee */
+  .near-lower { animation: knee-fwd  0.6s ease-in-out infinite; }
+  .far-lower  { animation: knee-back 0.6s ease-in-out infinite; }
+
+  @keyframes knee-fwd {
+    0%, 100% { transform: rotate(-10deg); }
+    50%      { transform: rotate(12deg); }
+  }
+  @keyframes knee-back {
+    0%, 100% { transform: rotate(12deg); }
+    50%      { transform: rotate(-10deg); }
+  }
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="ground"></div>
+  <div class="robot">
+    <svg viewBox="0 0 180 370" xmlns="http://www.w3.org/2000/svg" width="180" height="370">
+
+      <!-- Everything inside .bob so the whole robot bobs together -->
+      <g class="bob">
+
+        <!-- ── FAR / RIGHT SIDE (drawn first = behind torso) ── -->
+
+        <!-- Far leg -->
+        <g class="far-leg">
+          <rect x="96" y="202" width="28" height="60" rx="4" fill="#909090"/>
+          <rect x="94" y="260" width="32" height="10" rx="3" fill="#111"/>
+          <g class="far-lower">
+            <rect x="96" y="270" width="28" height="58" rx="4" fill="#909090"/>
+            <rect x="94" y="326" width="32" height="9"  rx="3" fill="#111"/>
+            <polygon points="80,335 134,335 137,349 77,349" fill="#a0a0a0"/>
+          </g>
+        </g>
+
+        <!-- Far arm -->
+        <g class="far-arm">
+          <rect x="120" y="102" width="24" height="54" rx="4" fill="#a8a8a8"/>
+          <rect x="118" y="154" width="28" height="10" rx="3" fill="#111"/>
+          <rect x="120" y="164" width="24" height="50" rx="4" fill="#a8a8a8"/>
+          <rect x="118" y="212" width="28" height="8"  rx="3" fill="#111"/>
+          <polygon points="116,220 148,220 151,238 113,238" fill="#a0a0a0"/>
+          <rect x="117" y="237" width="6"  height="12" rx="2" fill="#a8a8a8"/>
+          <rect x="126" y="237" width="6"  height="15" rx="2" fill="#a8a8a8"/>
+          <rect x="135" y="237" width="6"  height="15" rx="2" fill="#a8a8a8"/>
+          <rect x="144" y="237" width="5"  height="12" rx="2" fill="#a8a8a8"/>
+        </g>
+
+        <!-- ── TORSO (middle layer) ── -->
+
+        <!-- Pelvis -->
+        <polygon points="54,178 128,178 132,202 50,202" fill="#d0d0d0"/>
+        <!-- Waist belt -->
+        <rect x="48" y="200" width="86" height="12" rx="3" fill="#111"/>
+
+        <!-- Main torso body -->
+        <polygon points="42,90 140,90 134,178 46,178" fill="#e5e5e5"/>
+        <!-- Chest plate -->
+        <polygon points="58,104 122,104 120,166 60,166" fill="#dcdcdc"/>
+        <!-- Chest panel lines -->
+        <line x1="79" y1="108" x2="77" y2="162" stroke="#c8c8c8" stroke-width="1.5"/>
+        <line x1="101" y1="108" x2="101" y2="162" stroke="#c8c8c8" stroke-width="1.5"/>
+
+        <!-- Neck -->
+        <rect x="70" y="72" width="40" height="20" rx="3" fill="#111"/>
+
+        <!-- Head -->
+        <polygon points="42,20 138,20 142,72 38,72" fill="#e8e8e8"/>
+        <polygon points="48,4  132,4  138,20 42,20"  fill="#f0f0f0"/>
+        <!-- Visor -->
+        <polygon points="50,34 130,34 134,64 46,64" fill="#1c1c1c"/>
+        <!-- Eye -->
+        <rect x="94"  y="42" width="24" height="13" rx="2" fill="#7a0000"/>
+        <rect x="96"  y="44" width="20" height="9"  rx="1" fill="#cc1111"/>
+        <rect x="97"  y="45" width="8"  height="4"        fill="rgba(255,80,80,0.5)"/>
+
+        <!-- Near (left) shoulder -->
+        <polygon points="22,88 56,88 58,102 20,102" fill="#dcdcdc"/>
+        <rect x="18" y="100" width="40" height="11" rx="3" fill="#111"/>
+
+        <!-- Far (right) shoulder -->
+        <polygon points="122,88 158,88 160,102 120,102" fill="#bebebe"/>
+        <rect x="120" y="100" width="40" height="11" rx="3" fill="#111"/>
+
+        <!-- ── NEAR / LEFT SIDE (drawn last = in front of torso) ── -->
+
+        <!-- Near arm -->
+        <g class="near-arm">
+          <rect x="30"  y="111" width="26" height="54" rx="4" fill="#ececec"/>
+          <rect x="28"  y="163" width="30" height="10" rx="3" fill="#111"/>
+          <rect x="30"  y="173" width="26" height="50" rx="4" fill="#ececec"/>
+          <rect x="28"  y="221" width="30" height="8"  rx="3" fill="#111"/>
+          <polygon points="26,229 62,229 65,247 23,247" fill="#e8e8e8"/>
+          <rect x="27"  y="246" width="7"  height="13" rx="2" fill="#e0e0e0"/>
+          <rect x="37"  y="246" width="7"  height="16" rx="2" fill="#e0e0e0"/>
+          <rect x="47"  y="246" width="7"  height="16" rx="2" fill="#e0e0e0"/>
+          <rect x="57"  y="246" width="6"  height="13" rx="2" fill="#e0e0e0"/>
+        </g>
+
+        <!-- Near leg -->
+        <g class="near-leg">
+          <!-- Hip joint bar -->
+          <rect x="40" y="202" width="52" height="11" rx="3" fill="#111"/>
+          <!-- Thigh -->
+          <rect x="42" y="213" width="48" height="60" rx="4" fill="#ececec"/>
+          <!-- Knee joint bar -->
+          <rect x="40" y="271" width="52" height="11" rx="3" fill="#111"/>
+          <!-- Lower leg (pivots at knee) -->
+          <g class="near-lower">
+            <rect x="42" y="282" width="48" height="58" rx="4" fill="#ececec"/>
+            <!-- Ankle -->
+            <rect x="40" y="338" width="52" height="10" rx="3" fill="#111"/>
+            <!-- Boot -->
+            <polygon points="28,348 104,348 108,362 24,362" fill="#f0f0f0"/>
+          </g>
+        </g>
+
+      </g><!-- end .bob -->
+
+      <!-- Ground shadow stays fixed (not inside bob) -->
+      <ellipse cx="90" cy="366" rx="64" ry="7" fill="rgba(255,255,255,0.1)"/>
+
+    </svg>
+  </div>
+</div>
+</body>
+</html>
